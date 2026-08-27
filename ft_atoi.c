@@ -6,7 +6,7 @@
 /*   By: azdursun <azdursun@student.42istanbul.com. +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/11 23:14:54 by azdursun          #+#    #+#             */
-/*   Updated: 2026/08/21 17:45:00 by azdursun         ###   ########.fr       */
+/*   Updated: 2026/08/27 05:49:20 by azdursun         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,8 +19,8 @@ static int	ft_isspace(int c)
 
 int	ft_atoi(const char *str)
 {
-	int	s_str;
-	int	r_str;
+	int		s_str;
+	long	r_str;
 
 	s_str = 1;
 	r_str = 0;
@@ -37,5 +37,5 @@ int	ft_atoi(const char *str)
 		r_str = (r_str * 10) + (*str - '0');
 		str++;
 	}
-	return (r_str * s_str);
+	return ((int)r_str * s_str);
 }

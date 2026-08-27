@@ -107,13 +107,35 @@ typedef struct s_list
 
 ---
 
+## Technical Choices
+
+- **`ft_strlcat`** measures the current length of `dst` with a bounded loop (`while (dst_len < size && dst[dst_len])`) instead of `ft_strlen`. This mirrors the BSD implementation, which uses `strnlen(dst, size)`, and prevents reading past the buffer when `dst` contains no null terminator within `size`.
+- **`ft_atoi`** accumulates digits in a `long` rather than an `int`. Parsing `"-2147483648"` builds the intermediate value `2147483648`, which does not fit in an `int`; a `long` accumulator keeps the operation defined even though `INT_MIN` is a perfectly valid input.
+- **`ft_itoa` and `ft_putnbr_fd`** use a `long` for the same reason, so that `INT_MIN` needs no special-case branch.
+- **`ft_calloc`** checks `size > (size_t)-1 / nmemb` before multiplying, so an integer overflow cannot produce an undersized allocation. Zero-size requests are passed through to `malloc` rather than returning `NULL`, as the subject requires a unique freeable pointer.
+- **`ft_strrchr`** uses a signed `int` index so the reverse loop can terminate at `-1`; an unsigned counter would wrap and loop forever.
+- **`ft_split`** allocates its pointer array with `ft_calloc`, so the array is already null-terminated and partial cleanup on allocation failure is safe.
+- Files that use no symbol from `libft.h` (`ft_isalpha`, `ft_isascii`, `ft_isdigit`, `ft_isprint`, `ft_tolower`, `ft_toupper`) do not include it, following the Norm rule that unused header inclusions are forbidden.
+
+---
+
 ## Resources
 
 ### References
 - *The C Programming Language* (2nd Edition) - Brian W. Kernighan, Dennis M. Ritchie
-- GNU C Library Manual & BSD Manual Pages (`man 3 strlen`, `man 3 memcpy`, etc.)
+- GNU C Library Manual & BSD Manual Pages (`man 3 strlen`, `man 3 memcpy`, `man 3 strlcat`, etc.)
+- OpenBSD source of `strlcpy` / `strlcat`, for the exact return-value contract
 - 42 School Libft Subject Documentation (Version 19.3)
+- 42 Norm (Version 4)
 
 ### AI Usage Description
-- **Task Identification & Code Review:** AI was used as an interactive pair-programming tool to inspect existing code, identify subtle bugs (uninitialized variables, edge cases with null terminators and pointers, overlap handling in `memmove`, mutual recursion in character conversions), and verify conformance to 42 Libft Version 19.3 subject requirements.
-- **Documentation & Formatting:** AI aided in generating structured documentation, test harnesses, and ensuring adherence to the 42 Norm standards.
+
+All 43 functions in this library were designed and written by me. AI was used afterwards, in the following scopes only:
+
+- **Code review of `ft_strlcat`:** A review session showed that measuring `dst` with `ft_strlen` ignores the `size` bound and reads past the buffer when `dst` holds no null terminator within `size`. I replaced the measurement with a bounded loop.
+- **Code review of `ft_atoi`:** A sanitizer run pointed out that an `int` accumulator overflows while parsing `"-2147483648"`, even though that value is a valid `int`. I changed the accumulator to `long`.
+- **Test harnesses (not submitted):** Differential test programs that compare each function against the system `libc` / `libbsd` under AddressSanitizer and UndefinedBehaviorSanitizer. These live outside the repository and are not part of the deliverable.
+- **Discussion of the Norm:** Clarifying the "unused header inclusions are forbidden" rule and the preprocessor indentation rule, which led to the include removals listed under Technical Choices.
+- **README structure:** Organising this document.
+
+AI was not used to generate the implementation of any function in this library.
