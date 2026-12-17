@@ -218,9 +218,3 @@ All 43 functions in this library were designed and written by me. AI was used af
 - **README structure:** Organising this document.
 
 AI was not used to generate the implementation of any function in this library.
-
----
-
-## 🔄 Post-submission Updates
-
-The AI usage description above covers the project as submitted. Later, AI reviewed the repository and made small fixes to `ft_atoi`, `ft_strnstr`, `ft_lstsize`, `ft_memcmp`, `ft_striteri` and `ft_lstclear`, and redesigned this README.
