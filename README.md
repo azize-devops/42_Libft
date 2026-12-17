@@ -1,93 +1,164 @@
 *This project has been created as part of the 42 curriculum by azdursun.*
 
-# Libft - Your Very First Own C Library
+<div align="center">
 
-## Description
-Libft is the first individual project in the 42 curriculum. The goal of this project is to create a custom C library (`libft.a`) comprising reimplementations of standard C library functions (`libc`), as well as additional utility functions for memory management, string manipulation, file descriptor output, and linked list data structure operations.
+# 📚 Libft
 
-This library serves as a foundational toolkit that will be reused and expanded across future C programming assignments at 42.
+**Your very first own C library**
+
+![Language](https://img.shields.io/badge/language-C-00599C?style=flat-square&logo=c&logoColor=white)
+![School](https://img.shields.io/badge/42-Istanbul-000000?style=flat-square&logo=42&logoColor=white)
+![Norm](https://img.shields.io/badge/norminette-passing-success?style=flat-square)
+![Functions](https://img.shields.io/badge/functions-43-blueviolet?style=flat-square)
+
+[Description](#-description) •
+[Instructions](#-instructions) •
+[Library Reference](#-library-reference) •
+[Technical Choices](#-technical-choices) •
+[Resources](#-resources)
+
+</div>
 
 ---
 
-## Instructions
+## 📖 Description
 
-### Compilation and Usage
-The project includes a `Makefile` configured with `-Wall -Wextra -Werror` flags using `cc` and `ar`.
+Libft is the first individual project of the 42 curriculum. Its goal is to build a static C library, `libft.a`, that reimplements a set of standard `libc` functions and adds utilities for string manipulation, file descriptor output and linked lists.
 
-- **Compile the library:**
-  ```bash
-  make
-  ```
-- **Clean object files (`.o`):**
-  ```bash
-  make clean
-  ```
-- **Clean object files and library archive (`libft.a`):**
-  ```bash
-  make fclean
-  ```
-- **Recompile library from scratch:**
-  ```bash
-  make re
-  ```
+The library is a toolkit to be reused and extended in later C projects at 42.
 
-### Linking with a C project
-To use `libft.a` in your own program:
+| Part | Scope | Functions |
+| :--- | :--- | :---: |
+| **1** | Libc reimplementations | 23 |
+| **2** | Additional functions | 11 |
+| **3** | Linked list operations | 9 |
+| | **Total** | **43** |
+
+---
+
+## 🚀 Instructions
+
+### Requirements
+
+- A C compiler available as `cc`
+- `make` and `ar`
+- A Unix-like system (Linux or macOS)
+
+### Build
+
 ```bash
-cc -Wall -Wextra -Werror main.c -L. -lft -o my_program
+git clone https://github.com/azize-devops/42_Libft.git
+cd 42_Libft
+make
 ```
-Include `libft.h` in your source files:
+
+This creates `libft.a` at the root of the repository, compiled with `-Wall -Wextra -Werror`.
+
+| Command | Action |
+| :--- | :--- |
+| `make` / `make all` | Build the library |
+| `make clean` | Remove object files |
+| `make fclean` | Remove object files and `libft.a` |
+| `make re` | Rebuild from scratch |
+
+### Usage
+
 ```c
 #include "libft.h"
+
+int	main(void)
+{
+	char	**words;
+	size_t	i;
+
+	words = ft_split("Hello from libft", ' ');
+	if (!words)
+		return (1);
+	i = 0;
+	while (words[i])
+	{
+		ft_putendl_fd(words[i], 1);
+		free(words[i]);
+		i++;
+	}
+	free(words);
+	return (0);
+}
+```
+
+```bash
+cc -Wall -Wextra -Werror main.c -L. -lft -o my_program
+./my_program
+```
+
+```text
+Hello
+from
+libft
 ```
 
 ---
 
-## Detailed Description of the Library
+## 🧩 Library Reference
 
-### Part 1 - Libc Reimplementations
-- **Character Checks & Conversion:**
-  - `ft_isalpha`: Checks for an alphabetic character.
-  - `ft_isdigit`: Checks for a digit (0 through 9).
-  - `ft_isalnum`: Checks for an alphanumeric character.
-  - `ft_isascii`: Checks whether character fits in ASCII table.
-  - `ft_isprint`: Checks for any printable character.
-  - `ft_toupper`: Converts character to uppercase.
-  - `ft_tolower`: Converts character to lowercase.
-- **String Operations:**
-  - `ft_strlen`: Calculates the length of a string.
-  - `ft_strchr`: Locates first occurrence of character in string.
-  - `ft_strrchr`: Locates last occurrence of character in string.
-  - `ft_strncmp`: Compares two strings up to `n` characters.
-  - `ft_strlcpy`: Size-bounded string copy.
-  - `ft_strlcat`: Size-bounded string concatenation.
-  - `ft_strnstr`: Locates a substring in a string of limited length.
-  - `ft_atoi`: Converts a string representation of an integer to `int`.
-- **Memory Operations:**
-  - `ft_memset`: Fills memory with a constant byte.
-  - `ft_bzero`: Erases data in the memory by writing zeroes.
-  - `ft_memcpy`: Copies memory area.
-  - `ft_memmove`: Copies memory area safely handling overlapping regions.
-  - `ft_memchr`: Scans memory for a character.
-  - `ft_memcmp`: Compares memory areas.
-  - `ft_calloc`: Allocates and zeroes out heap memory.
-  - `ft_strdup`: Duplicates a string using dynamic allocation.
+### Part 1: Libc Reimplementations
 
-### Part 2 - Additional Functions
-- `ft_substr`: Extracts a substring from a string.
-- `ft_strjoin`: Concatenates two strings into a newly allocated string.
-- `ft_strtrim`: Trims characters from the beginning and end of a string.
-- `ft_split`: Splits a string into an array of strings using a delimiter.
-- `ft_itoa`: Converts an integer into a string.
-- `ft_strmapi`: Creates a new string by applying a function to each character with its index.
-- `ft_striteri`: Applies a function to each character of a string in place.
-- `ft_putchar_fd`: Outputs a character to a given file descriptor.
-- `ft_putstr_fd`: Outputs a string to a given file descriptor.
-- `ft_putendl_fd`: Outputs a string followed by a newline to a file descriptor.
-- `ft_putnbr_fd`: Outputs an integer to a given file descriptor.
+#### Character checks and conversion
 
-### Part 3 - Linked List Functions
-Using the `t_list` structure:
+| Function | Description |
+| :--- | :--- |
+| `ft_isalpha` | Checks for an alphabetic character |
+| `ft_isdigit` | Checks for a digit (0 to 9) |
+| `ft_isalnum` | Checks for an alphanumeric character |
+| `ft_isascii` | Checks whether a value fits in the ASCII table |
+| `ft_isprint` | Checks for a printable character |
+| `ft_toupper` | Converts a letter to uppercase |
+| `ft_tolower` | Converts a letter to lowercase |
+
+#### Strings
+
+| Function | Description |
+| :--- | :--- |
+| `ft_strlen` | Returns the length of a string |
+| `ft_strchr` | Finds the first occurrence of a character |
+| `ft_strrchr` | Finds the last occurrence of a character |
+| `ft_strncmp` | Compares up to `n` characters of two strings |
+| `ft_strlcpy` | Size-bounded string copy |
+| `ft_strlcat` | Size-bounded string concatenation |
+| `ft_strnstr` | Finds a substring within a limited length |
+| `ft_atoi` | Converts a string to an `int` |
+| `ft_strdup` | Duplicates a string into allocated memory |
+
+#### Memory
+
+| Function | Description |
+| :--- | :--- |
+| `ft_memset` | Fills memory with a constant byte |
+| `ft_bzero` | Fills memory with zeroes |
+| `ft_memcpy` | Copies a memory area |
+| `ft_memmove` | Copies a memory area, safe for overlapping regions |
+| `ft_memchr` | Searches memory for a byte |
+| `ft_memcmp` | Compares two memory areas |
+| `ft_calloc` | Allocates zero-initialised memory |
+
+### Part 2: Additional Functions
+
+| Function | Description |
+| :--- | :--- |
+| `ft_substr` | Extracts a substring |
+| `ft_strjoin` | Joins two strings into a new one |
+| `ft_strtrim` | Trims a set of characters from both ends |
+| `ft_split` | Splits a string into an array using a delimiter |
+| `ft_itoa` | Converts an integer to a string |
+| `ft_strmapi` | Builds a new string by applying a function to each character |
+| `ft_striteri` | Applies a function to each character in place |
+| `ft_putchar_fd` | Writes a character to a file descriptor |
+| `ft_putstr_fd` | Writes a string to a file descriptor |
+| `ft_putendl_fd` | Writes a string and a newline to a file descriptor |
+| `ft_putnbr_fd` | Writes an integer to a file descriptor |
+
+### Part 3: Linked List Functions
+
 ```c
 typedef struct s_list
 {
@@ -95,38 +166,46 @@ typedef struct s_list
 	struct s_list	*next;
 }	t_list;
 ```
-- `ft_lstnew`: Creates a new list node.
-- `ft_lstadd_front`: Adds a node at the beginning of the list.
-- `ft_lstsize`: Counts the number of nodes in a list.
-- `ft_lstlast`: Returns the last node of the list.
-- `ft_lstadd_back`: Adds a node at the end of the list.
-- `ft_lstdelone`: Deletes and frees a single node using a custom deleter.
-- `ft_lstclear`: Deletes and frees an entire list of nodes.
-- `ft_lstiter`: Applies a function to the content of each node.
-- `ft_lstmap`: Maps a function over a list to create a new list.
+
+| Function | Description |
+| :--- | :--- |
+| `ft_lstnew` | Creates a new node |
+| `ft_lstadd_front` | Adds a node at the beginning |
+| `ft_lstsize` | Counts the nodes |
+| `ft_lstlast` | Returns the last node |
+| `ft_lstadd_back` | Adds a node at the end |
+| `ft_lstdelone` | Frees one node using a custom deleter |
+| `ft_lstclear` | Frees a node and all its successors |
+| `ft_lstiter` | Applies a function to each node's content |
+| `ft_lstmap` | Creates a new list by applying a function to each node |
 
 ---
 
-## Technical Choices
+## 🛠 Technical Choices
 
-- **`ft_strlcat`** measures the current length of `dst` with a bounded loop (`while (dst_len < size && dst[dst_len])`) instead of `ft_strlen`. This mirrors the BSD implementation, which uses `strnlen(dst, size)`, and prevents reading past the buffer when `dst` contains no null terminator within `size`.
-- **`ft_atoi`** accumulates digits in a `long` rather than an `int`. Parsing `"-2147483648"` builds the intermediate value `2147483648`, which does not fit in an `int`; a `long` accumulator keeps the operation defined even though `INT_MIN` is a perfectly valid input.
-- **`ft_itoa` and `ft_putnbr_fd`** use a `long` for the same reason, so that `INT_MIN` needs no special-case branch.
-- **`ft_calloc`** checks `size > (size_t)-1 / nmemb` before multiplying, so an integer overflow cannot produce an undersized allocation. Zero-size requests are passed through to `malloc` rather than returning `NULL`, as the subject requires a unique freeable pointer.
-- **`ft_strrchr`** uses a signed `int` index so the reverse loop can terminate at `-1`; an unsigned counter would wrap and loop forever.
-- **`ft_split`** allocates its pointer array with `ft_calloc`, so the array is already null-terminated and partial cleanup on allocation failure is safe.
-- Files that use no symbol from `libft.h` (`ft_isalpha`, `ft_isascii`, `ft_isdigit`, `ft_isprint`, `ft_tolower`, `ft_toupper`) do not include it, following the Norm rule that unused header inclusions are forbidden.
+| Function | Decision |
+| :--- | :--- |
+| `ft_strlcat` | Measures `dst` with a loop bounded by `size` instead of `ft_strlen`, so it does not read past the buffer when `dst` has no null terminator within `size`. |
+| `ft_atoi` | Accumulates digits in a `long` and applies the sign before converting to `int`, so parsing `INT_MIN` does not overflow. |
+| `ft_strnstr` | Checks the `len` bound before reading a byte, so it works on buffers without a null terminator. |
+| `ft_itoa`, `ft_putnbr_fd` | Work on a `long`, so `INT_MIN` needs no special case. |
+| `ft_calloc` | Checks `size > (size_t)-1 / nmemb` before multiplying, preventing an undersized allocation. Zero-size requests are passed to `malloc`, as the subject requires a unique freeable pointer. |
+| `ft_strrchr` | Uses a signed index so the reverse loop can stop at `-1`. |
+| `ft_split` | Allocates the pointer array with `ft_calloc` and frees every earlier word if an allocation fails. |
+
+Files that use no symbol from `libft.h` (`ft_isalpha`, `ft_isascii`, `ft_isdigit`, `ft_isprint`, `ft_tolower`, `ft_toupper`) do not include it, following the Norm rule that unused header inclusions are forbidden.
 
 ---
 
-## Resources
+## 📚 Resources
 
 ### References
-- *The C Programming Language* (2nd Edition) - Brian W. Kernighan, Dennis M. Ritchie
-- GNU C Library Manual & BSD Manual Pages (`man 3 strlen`, `man 3 memcpy`, `man 3 strlcat`, etc.)
-- OpenBSD source of `strlcpy` / `strlcat`, for the exact return-value contract
-- 42 School Libft Subject Documentation (Version 19.3)
-- 42 Norm (Version 4)
+
+- *The C Programming Language* (2nd Edition), Brian W. Kernighan and Dennis M. Ritchie
+- GNU C Library Manual and BSD manual pages (`man 3 strlen`, `man 3 memcpy`, `man 3 strlcat`, etc.)
+- OpenBSD source of `strlcpy` / `strlcat`, for the return-value contract
+- 42 Libft subject (version 19.3)
+- The 42 Norm (version 4)
 
 ### AI Usage Description
 
@@ -139,3 +218,9 @@ All 43 functions in this library were designed and written by me. AI was used af
 - **README structure:** Organising this document.
 
 AI was not used to generate the implementation of any function in this library.
+
+---
+
+## 🔄 Post-submission Updates
+
+The AI usage description above covers the project as submitted. Later, AI reviewed the repository and made small fixes to `ft_atoi`, `ft_strnstr`, `ft_lstsize`, `ft_memcmp`, `ft_striteri` and `ft_lstclear`, and redesigned this README.

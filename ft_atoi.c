@@ -17,25 +17,25 @@ static int	ft_isspace(int c)
 	return ((c >= 9 && c <= 13) || (32 == c));
 }
 
-int	ft_atoi(const char *str)
+int	ft_atoi(const char *nptr)
 {
 	int		s_str;
 	long	r_str;
 
 	s_str = 1;
 	r_str = 0;
-	while (ft_isspace(*str))
-		str++;
-	if (*str == '+' || *str == '-')
+	while (ft_isspace(*nptr))
+		nptr++;
+	if (*nptr == '+' || *nptr == '-')
 	{
-		if (*str == '-')
+		if (*nptr == '-')
 			s_str = -1;
-		str++;
+		nptr++;
 	}
-	while (ft_isdigit(*str))
+	while (ft_isdigit(*nptr))
 	{
-		r_str = (r_str * 10) + (*str - '0');
-		str++;
+		r_str = (r_str * 10) + (*nptr - '0');
+		nptr++;
 	}
-	return ((int)r_str * s_str);
+	return ((int)(r_str * s_str));
 }
